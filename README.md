@@ -15,16 +15,16 @@ The `gold-trust-cost-basis` app is licensed under the [MIT License](/LICENSE).
 ### Prerequisites
 Before attempting to run the app, install the following software:
 
-1. A build of OpenJDK 21 or higher, such as [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21) or [Amazon Corretto 21](https://aws.amazon.com/corretto/)
+1. A build of OpenJDK 25 or higher, such as [Eclipse Temurin 25](https://adoptium.net/temurin/releases/?version=25) or [Amazon Corretto 25](https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html)
    * A JDK download can be used to build and/or run the app.
    * A JRE download is smaller and can be used to run the app, but not build it.
-2. [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) (25.2.x is recommended)
+2. [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) (26.2.x or higher is recommended)
 
 ### Option 1: Install a Build of the App
 Builds of the app are available for Linux, MacOS, and Windows.
 
-1. From the [Releases](/../../releases) page, download the `.tar.gz` or `.zip` distributable archive and the `.sha256` file for your operating system.
-2. Verify the integrity of the downloaded archive (e.g., on Linux, run `sha256sum -c gold-trust-cost-basis-2025.0.0-linux.tar.gz.sha256` from a terminal).
+1. From the [Releases](/../../releases) page, download the `.tar.gz` or `.zip` distributable archive file for your operating system.
+2. Verify the integrity of the downloaded archive against the sha256 hash provided by GitHub.
 3. Extract the the files from the `.tar.gz` or `.zip` archive, keeping the directory structure that is in the archive.
 
 ### Option 2: Build the App
@@ -34,7 +34,7 @@ See [How to Build the App](/../../wiki/How-to-Build-the-App) in the Wiki.
 Test the app by running the app without any arguments from a terminal. For example,
 
 ```Shell
-java -jar gold-trust-cost-basis-2025.0.0.jar
+java -jar gold-trust-cost-basis-2025.0.2.jar
 ```
 
 If the app was packaged properly for the system, the app displays the following message:

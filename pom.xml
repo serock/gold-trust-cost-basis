@@ -47,6 +47,7 @@
             </plugin>
             <plugin>
                 <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.11.0</version>
                 <executions>
                     <execution>
                         <phase>prepare-package</phase>
@@ -72,6 +73,7 @@
                         </manifest>
                         <manifestEntries>
                             <Class-Path>${libreoffice.jar.url}</Class-Path>
+                            <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
                         </manifestEntries>
                     </archive>
                     <forceCreation>true</forceCreation>
@@ -94,7 +96,7 @@
         </plugins>
     </build>
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <maven.deploy.skip>true</maven.deploy.skip>
         <maven.install.skip>true</maven.install.skip>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -109,7 +111,7 @@
         <dependency>
             <groupId>org.libreoffice</groupId>
             <artifactId>libreoffice</artifactId>
-            <version>25.2.7</version>
+            <version>26.2.2</version>
             <scope>system</scope>
             <systemPath>${libreoffice.jar.path}</systemPath>
         </dependency>

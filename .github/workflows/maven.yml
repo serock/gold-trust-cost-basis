@@ -12,41 +12,42 @@ jobs:
     if: ${{ github.ref_type == 'tag' }}
     runs-on: ubuntu-latest
     steps:
-    - name: Check out source code
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: Set up Java
-      uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
-      with:
-        distribution: 'temurin'
-        java-version: '21'
-    - name: Set up LibreOffice UNO runtime environment
-      run: |
-        sudo apt-get update
-        sudo apt-get install liblibreoffice-java
-    - name: Build and package JAR for Debian
-      run: mvn --batch-mode package
-    - name: Create assembly for Debian
-      run: mvn --batch-mode assembly:single
-    - name: Package JAR for Linux
-      run: mvn --batch-mode --activate-profiles for-linux package
-    - name: Create assembly for Linux
-      run: mvn --batch-mode --activate-profiles for-linux assembly:single
-    - name: Package JAR for MacOS
-      run: mvn --batch-mode --activate-profiles for-macos package
-    - name: Create assembly for MacOS
-      run: mvn --batch-mode --activate-profiles for-macos assembly:single
-    - name: Package JAR for Windows
-      run: mvn --batch-mode --activate-profiles for-windows package
-    - name: Create assembly for Windows
-      run: mvn --batch-mode --activate-profiles for-windows assembly:single
-    - name: Upload build artifacts
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-      with:
-        compression-level: 0
-        path: |
-          target/*.tar.gz
-          target/*.zip
-        retention-days: 1
+      - name: Check out source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - name: Set up LibreOffice UNO runtime environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install liblibreoffice-java
+      - name: Build and package JAR for Debian
+        run: mvn --batch-mode package
+      - name: Create assembly for Debian
+        run: mvn --batch-mode assembly:single
+      - name: Package JAR for Linux
+        run: mvn --batch-mode --activate-profiles for-linux package
+      - name: Create assembly for Linux
+        run: mvn --batch-mode --activate-profiles for-linux assembly:single
+      - name: Package JAR for MacOS
+        run: mvn --batch-mode --activate-profiles for-macos package
+      - name: Create assembly for MacOS
+        run: mvn --batch-mode --activate-profiles for-macos assembly:single
+      - name: Package JAR for Windows
+        run: mvn --batch-mode --activate-profiles for-windows package
+      - name: Create assembly for Windows
+        run: mvn --batch-mode --activate-profiles for-windows assembly:single
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          path: |
+            target/*.tar.gz
+            target/*.zip
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
   release:
     name: Release
     permissions:
@@ -54,22 +55,14 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-    - name: Check out source code
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: Download build artifacts
-      uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-      with:
-        path: target
-    - name: Create release with binary build artifacts
-      run: |
-        gh release create "$TAG_NAME" --draft --title "$TAG_NAME"
-        pushd target
-        for file in *.tar.gz *.zip ; do
-          [ -e "$file" ] || continue
-          gh release upload "$TAG_NAME" "$file"
-        done
-        popd
-        gh release edit "$TAG_NAME" --draft=false
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        TAG_NAME: ${{ github.ref_name }}
+      - name: Check out source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download build artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: target
+      - name: Create release with binary build artifacts
+        run: gh release create "$TAG_NAME" ./target/*.tar.gz ./target/*.zip --title "$TAG_NAME" --fail-on-no-commits --verify-tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
